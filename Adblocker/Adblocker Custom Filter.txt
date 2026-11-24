@@ -72,6 +72,7 @@ reddit.com#$#body { overflow: auto !important; }
 reddit.com##html:style(overflow: auto !important;)
 reddit.com##body:style(overflow: auto !important;)
 reddit.com##DIV[id="left-sidebar-container"]
+reddit.com##.configured-xpromo
 wikihow.com##DIV[class="sidebox sidebox-articles"]
 imdb.com##DIV[class="sc-417cfe9-3 cKgNlH"]
 imdb.com##DIV[class="sc-65270c44-0 iUydFr"]
