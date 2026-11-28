@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         ChatGPT Usage
 // @namespace    Browser Scripts
-// @version      2.1
+// @version      2.2
 // @description  Remove modals and annoyance, re-enable scrolling, and automate ChatGPT usage
 // @author       You
 // @match        https://*.chatgpt.com/*
@@ -47,13 +47,23 @@
         attributeFilter: ["style", "data-scroll-locked"],
     });
 
+    // Go to chatgpt.com, click Settings, turn off all Data controls, go back
     function TurnOffDataSharing() {
-        if (!location.hash.startsWith("#settings/DataControls")) { location.replace("https://chatgpt.com/#settings/DataControls"); }
+        if (location.pathname !== "/") return location.replace("https://chatgpt.com/");
 
         const interval = setInterval(() => {
-            document.querySelector('button[role="switch"][aria-checked="true"]')?.click();
-            const closeBtn = document.querySelector('button[data-testid="close-button"]');
-            if (closeBtn) { closeBtn.click(); clearInterval(interval); }
+            if (location.pathname !== "/settings") {
+                const link = document.querySelector('a[href="/settings"]');
+                if (!link) return;
+                // Cancel the click if the page isn't ready yet (it would open the login page)
+                window.addEventListener("click", e => e.defaultPrevented || e.preventDefault(), { once: true });
+                return link.click();
+            }
+            const on = document.querySelector('[role="switch"][aria-checked="true"]:not(:disabled)');
+            if (on) return on.click(); // one at a time, or one gets lost
+            if (!document.querySelector('[role="switch"]')) return; // not loaded yet
+            clearInterval(interval);
+            document.querySelector('a[aria-label="Back to ChatGPT"]')?.click();
         }, 500);
     }
 
