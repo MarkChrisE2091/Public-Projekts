@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         ChatGPT Usage
 // @namespace    Browser Scripts
-// @version      2.2
+// @version      2.3
 // @description  Remove modals and annoyance, re-enable scrolling, and automate ChatGPT usage
 // @author       You
 // @match        https://*.chatgpt.com/*
@@ -76,13 +76,14 @@
     }
 
     async function Chat(message) {
-        let chatBox = document.getElementById("prompt-textarea");
-        chatBox.textContent = message;
+        let chatBox = document.getElementById("mobile-composer-prompt");
+        chatBox.value = message;
+        chatBox.dispatchEvent(new Event('input', { bubbles: true }));
         chatBox.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', bubbles: true }));
     }
 
     function GetLastAnswer() {
-        const messages = document.querySelectorAll('[data-message-author-role="assistant"]');
+        const messages = document.querySelectorAll('[data-message-role="assistant"]');
         const answer = messages.length ? messages[messages.length - 1].innerText.trim() : '';
         return answer.slice(0, 60000);
     }
