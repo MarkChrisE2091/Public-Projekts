@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Gemini Usage
 // @namespace    Browser Scripts
-// @version      2.6
+// @version      2.7
 // @description  Gemini Usage
 // @author       You
 // @match        https://gemini.google.com/*
@@ -13,13 +13,19 @@
 (function () {
     "use strict";
 
-    // After each answer, Gemini blocks Send for 30 seconds. Cut that wait to 1 second.
-    const setTimer = unsafeWindow.setTimeout;
-    unsafeWindow.setTimeout = function (callback, ms, ...args) {
-        const callers = String(new Error().stack).split("\n").slice(1, 4);
-        if (ms === 30000 && callers.some(line => /^\s*(at )?next\b/.test(line))) ms = 1000;
+    // Background tab: Firefox delays each short timer by about 1 second, and Gemini needs about 150 to send. Run them right away.
+    // After each answer: Gemini blocks Send for 30 seconds. Cut that to 1 second.
+    const page = unsafeWindow, channel = new MessageChannel(), queue = [];
+    channel.port1.onmessage = () => queue.shift()();
+    const runNow = callback => { queue.push(callback); channel.port2.postMessage(0); };
+    const setTimer = page.setTimeout, whenIdle = page.requestIdleCallback;
+    page.setTimeout = function (callback, ms, ...args) {
+        if (document.hidden && !(ms > 4) && typeof callback === "function") return runNow(() => callback(...args));
+        if (ms === 30000 && /^\s*(at )?next\b/m.test(String(new Error().stack).split("\n").slice(1, 4).join("\n"))) ms = 1000;
         return setTimer.call(this, callback, ms, ...args);
     };
+    page.requestIdleCallback = (callback, options) =>
+        document.hidden ? runNow(() => callback({ timeRemaining: () => 50 })) : whenIdle.call(page, callback, options);
 
     // Hide the "Login or sign up" popup
     const style = document.createElement('style');
