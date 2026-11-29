@@ -30,6 +30,7 @@ google.com#?#DIV[class="MjjYud"]:-abp-has(a[href*="surnam.es"])
 ! uBlock Origin-specific Extended CSS selectors
 google.com##DIV[class="MjjYud"]:has(a[href*="surnam.es"])
 quantumai.google##SECTION[class="qsite-footer-cta"]
+gemini.google.com##sign-in-nudge
 youtube.com##ytd-comments[id="comments"]
 youtube.com##ytm-comments-entry-point-header-renderer
 youtube.com##yt-live-chat-app
