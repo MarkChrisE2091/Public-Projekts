@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Perplexity Usage
 // @namespace    Browser Scripts
-// @version      2.2
+// @version      2.3
 // @description  Perplexity Usage
 // @author       You
 // @match        https://*.perplexity.ai/*
@@ -15,8 +15,20 @@
 
     // Hide the "Login or sign up" popup in the corner
     const style = document.createElement('style');
-    style.textContent = `.fixed:has([data-testid="login-modal"]) { display: none !important; }`;
+    style.textContent = `
+        .fixed:has([data-testid="login-modal"]) { display: none !important; }
+        /* Hide the blurred layer behind the full-page sign-up window, and unlock clicks */
+        .fixed:has(+ * [data-testid="login-modal"]) { display: none !important; }
+        body { pointer-events: auto !important; }
+        /* Hide the advert cards under the chat box */
+        div:has(> [style*="--education-card"]) { display: none !important; }
+        /* Hide the "Download desktop app" button at the top */
+        .justify-end > button:has(use[*|href="#pplx-icon-download"]) { display: none !important; }
+    `;
     document.head.appendChild(style);
+
+    // Re-enable scrolling while the sign-up window is open
+    window.addEventListener('wheel', e => document.body.hasAttribute('data-scroll-locked') && e.stopImmediatePropagation(), true);
 
     function sleep(ms) {
         return new Promise(resolve => setTimeout(resolve, ms));
@@ -32,9 +44,9 @@
         await sleep(100);   // Let the editor notice the selection, or old text stays
         document.execCommand('insertText', false, message);  // Replace it with the message
         // Click the submit button
+        await sleep(500);   // The Submit button only shows up after the text is in
         let submitButton = document.querySelector('[aria-label="Submit"]');
         if (submitButton) {
-            await sleep(500);
             submitButton.click();
         } else {
             console.log("Submit button not found");
