@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         ChatGPT Usage
 // @namespace    Browser Scripts
-// @version      2.4
+// @version      2.5
 // @description  Remove modals and annoyance, re-enable scrolling, and automate ChatGPT usage
 // @author       You
 // @match        https://*.chatgpt.com/*
@@ -50,6 +50,7 @@
 
     // Go to chatgpt.com, click Settings, turn off all Data controls, go back
     function TurnOffDataSharing() {
+        if (!document.querySelector('script[src*="unauth-mweb"]')) return; // logged in: data controls are set by hand
         if (location.pathname !== "/") return location.replace("https://chatgpt.com/");
 
         const interval = setInterval(() => {
@@ -77,14 +78,15 @@
     }
 
     async function Chat(message) {
-        let chatBox = document.getElementById("mobile-composer-prompt");
-        chatBox.value = message;
+        let chatBox = document.querySelector("#mobile-composer-prompt, .ProseMirror"); // logged out, logged in
+        chatBox.textContent = chatBox.value = message;
         chatBox.dispatchEvent(new Event('input', { bubbles: true }));
+        await sleep(500); // let the box take in the text before Enter
         chatBox.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', bubbles: true }));
     }
 
     function GetLastAnswer() {
-        const messages = document.querySelectorAll('[data-message-role="assistant"]');
+        const messages = document.querySelectorAll('[data-message-role="assistant"], [data-dil-response]');
         const answer = messages.length ? messages[messages.length - 1].innerText.trim() : '';
         return answer.slice(0, 60000);
     }
