@@ -31,6 +31,8 @@ google.com#?#DIV[class="MjjYud"]:-abp-has(a[href*="surnam.es"])
 google.com##DIV[class="MjjYud"]:has(a[href*="surnam.es"])
 quantumai.google##SECTION[class="qsite-footer-cta"]
 gemini.google.com##sign-in-nudge
+gemini.google.com##.cdk-global-overlay-wrapper:has(sign-in-nudge-dialog)
+gemini.google.com##.cdk-overlay-backdrop:has(+ .cdk-global-overlay-wrapper sign-in-nudge-dialog)
 youtube.com##ytd-comments[id="comments"]
 youtube.com##ytm-comments-entry-point-header-renderer
 youtube.com##yt-live-chat-app
