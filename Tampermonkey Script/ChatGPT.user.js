@@ -50,7 +50,7 @@
 
     // Go to chatgpt.com, click Settings, turn off all Data controls, go back
     function TurnOffDataSharing() {
-        if (!document.querySelector('script[src*="unauth-mweb"]')) return; // logged in: data controls are set by hand
+        if (!document.querySelector('script[src*="unauth-mweb"]')) return; // logged in: data controls are set by hand,so TurnOffDataSharing is skipped.
         if (location.pathname !== "/") return location.replace("https://chatgpt.com/");
 
         const interval = setInterval(() => {
