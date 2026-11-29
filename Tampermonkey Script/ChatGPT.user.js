@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         ChatGPT Usage
 // @namespace    Browser Scripts
-// @version      2.5
+// @version      2.6
 // @description  Remove modals and annoyance, re-enable scrolling, and automate ChatGPT usage
 // @author       You
 // @match        https://*.chatgpt.com/*
@@ -33,6 +33,8 @@
     style.textContent = `
         [data-testid="modal-no-auth-rate-limit"], [data-testid="modal-no-auth-gpt5-upsell"] { display: none !important; }
         body, body[data-scroll-locked="1"] { pointer-events: auto !important; }
+        /* Hide the login popups "Sign in with Google" popup */
+        #google-one-tap-anchor { display: none !important; } 
     `;
     document.head.appendChild(style);
 
