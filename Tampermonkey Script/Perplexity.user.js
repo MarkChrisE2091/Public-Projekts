@@ -13,19 +13,24 @@
 (function () {
     "use strict";
 
+    // Hide the "Login or sign up" popup in the corner
+    const style = document.createElement('style');
+    style.textContent = `.fixed:has([data-testid="login-modal"]) { display: none !important; }`;
+    document.head.appendChild(style);
+
     function sleep(ms) {
         return new Promise(resolve => setTimeout(resolve, ms));
     }
 
     async function Chat(message) {
         // Get the Lexical editor element
-        let chatBox = document.getElementById("ask-input");
+        let chatBox = document.querySelector("[data-lexical-editor]");
         chatBox.focus();    // Focus the editor first
         // Lexical editor prevents direct text modification
         // Working with Lexical (bypasses Lexical protection)
         document.execCommand('selectAll');  // Select all text
-        document.execCommand('delete');     // Delete text
-        document.execCommand('insertText', false, message);  // Insert text
+        await sleep(100);   // Let the editor notice the selection, or old text stays
+        document.execCommand('insertText', false, message);  // Replace it with the message
         // Click the submit button
         let submitButton = document.querySelector('[aria-label="Submit"]');
         if (submitButton) {
@@ -37,7 +42,7 @@
     }
 
     function GetLastAnswer() {
-        const messages = document.querySelectorAll('[id^="markdown-content-"]');
+        const messages = document.querySelectorAll('[data-workflow-final-text]');
         const answer = messages.length ? messages[messages.length - 1].innerText.trim() : '';
         return answer.slice(0, 30000);
     }
