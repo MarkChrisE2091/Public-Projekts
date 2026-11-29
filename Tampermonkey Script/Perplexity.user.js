@@ -13,7 +13,7 @@
 (function () {
     "use strict";
 
-    // Hide the "Login or sign up" popup in the corner
+    // Hide the "Login or sign up" popup
     const style = document.createElement('style');
     style.textContent = `
         .fixed:has([data-testid="login-modal"]) { display: none !important; }

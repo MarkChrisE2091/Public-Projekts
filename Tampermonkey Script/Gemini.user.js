@@ -13,8 +13,23 @@
 (function () {
     "use strict";
 
-    // Click "Reject all" on the cookie banner and "Not now" on the login popup
-    setInterval(() => document.querySelector('[data-test-id="reject-button"], login-action-dialog [mat-button]')?.click(), 1000);
+    // Hide the "Login or sign up" popup
+    const style = document.createElement('style');
+    style.textContent = `
+        /* Hide the "Sign in to connect to Google apps" banner */
+        sign-in-nudge { display: none !important; }
+        /* Hide the login popups ("Log in to access more features") and the dark layer behind them */
+        .cdk-global-overlay-wrapper:has(sign-in-nudge-dialog, login-action-dialog) { display: none !important; }
+        .cdk-overlay-backdrop:has(+ .cdk-global-overlay-wrapper :is(sign-in-nudge-dialog, login-action-dialog)) { display: none !important; }
+    `;
+    document.head.appendChild(style);
+
+    // Click "Reject all" on the cookie banner once it shows up, then stop checking
+    const cookieTimer = setInterval(() => {
+        const reject = document.querySelector('[data-test-id="reject-button"]');
+        if (reject) { reject.click(); clearInterval(cookieTimer); }
+    }, 1000);
+    setTimeout(() => clearInterval(cookieTimer), 30000); // no banner after 30 seconds: cookies were already chosen
 
     function sleep(ms) {
         return new Promise(resolve => setTimeout(resolve, ms));
