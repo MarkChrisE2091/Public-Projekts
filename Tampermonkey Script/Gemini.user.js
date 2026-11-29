@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Gemini Usage
 // @namespace    Browser Scripts
-// @version      2.1
+// @version      2.2
 // @description  Gemini Usage
 // @author       You
 // @match        https://gemini.google.com/*
@@ -13,6 +13,9 @@
 (function () {
     "use strict";
 
+    // Click "Reject all" on the cookie banner and "Not now" on the login popup
+    setInterval(() => document.querySelector('[data-test-id="reject-button"], login-action-dialog [mat-button]')?.click(), 1000);
+
     function sleep(ms) {
         return new Promise(resolve => setTimeout(resolve, ms));
     }
@@ -20,10 +23,10 @@
     async function Chat(message) {
         let chatBox = document.querySelector('[class^="ql-editor"]');
         chatBox.textContent = message;
+        await sleep(500); // wait for the Send button to show up
         // Click the submit button
         let submitButton = document.querySelector('[aria-label="Send message"]');
         if (submitButton) {
-            await sleep(500);
             submitButton.click();
         } else {
             console.log("Submit button not found");
