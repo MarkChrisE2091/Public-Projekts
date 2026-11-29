@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Gemini Usage
 // @namespace    Browser Scripts
-// @version      2.3
+// @version      2.4
 // @description  Gemini Usage
 // @author       You
 // @match        https://gemini.google.com/*
@@ -24,12 +24,8 @@
     `;
     document.head.appendChild(style);
 
-    // Click "Reject all" on the cookie banner once it shows up, then stop checking
-    const cookieTimer = setInterval(() => {
-        const reject = document.querySelector('[data-test-id="reject-button"]');
-        if (reject) { reject.click(); clearInterval(cookieTimer); }
-    }, 1000);
-    setTimeout(() => clearInterval(cookieTimer), 30000); // no banner after 30 seconds: cookies were already chosen
+    // Click "Not now" on the login popup and "Reject all" on the cookie banner
+    setInterval(() => document.querySelector('sign-in-nudge-dialog [data-test-id="cancel-button"] button, [data-test-id="reject-button"]')?.click(), 1000);
 
     function sleep(ms) {
         return new Promise(resolve => setTimeout(resolve, ms));
