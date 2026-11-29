@@ -81,7 +81,7 @@
         let chatBox = document.querySelector("#mobile-composer-prompt, .ProseMirror"); // logged out, logged in
         chatBox.textContent = chatBox.value = message;
         chatBox.dispatchEvent(new Event('input', { bubbles: true }));
-        await sleep(500); // let the box take in the text before Enter
+        await sleep(500); // wait for the Send button to show up
         chatBox.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', bubbles: true }));
     }
 

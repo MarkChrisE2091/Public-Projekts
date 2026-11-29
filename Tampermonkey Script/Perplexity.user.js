@@ -44,7 +44,7 @@
         await sleep(100);   // Let the editor notice the selection, or old text stays
         document.execCommand('insertText', false, message);  // Replace it with the message
         // Click the submit button
-        await sleep(500);   // The Submit button only shows up after the text is in
+        await sleep(500);   // wait for the Send button to show up
         let submitButton = document.querySelector('[aria-label="Submit"]');
         if (submitButton) {
             submitButton.click();
