@@ -5,6 +5,7 @@
 // @description  Perplexity Usage
 // @author       You
 // @match        https://*.perplexity.ai/*
+// @noframes
 // @grant        GM_openInTab
 // @grant        window.close
 // ==/UserScript==

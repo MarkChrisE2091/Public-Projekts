@@ -5,6 +5,7 @@
 // @description  Gemini Usage
 // @author       You
 // @match        https://gemini.google.com/*
+// @noframes
 // @grant        GM_openInTab
 // @grant        window.close
 // ==/UserScript==

@@ -5,6 +5,7 @@
 // @description  Copilot Usage
 // @author       You
 // @match        https://copilot.microsoft.com/*
+// @noframes
 // @grant        GM_openInTab
 // @grant        window.close
 // ==/UserScript==

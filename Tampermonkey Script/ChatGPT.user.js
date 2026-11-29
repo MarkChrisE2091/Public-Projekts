@@ -5,6 +5,7 @@
 // @description  Remove modals and annoyance, re-enable scrolling, and automate ChatGPT usage
 // @author       You
 // @match        https://*.chatgpt.com/*
+// @noframes
 // @grant        GM_openInTab
 // @grant        window.close
 // ==/UserScript==
