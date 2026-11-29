@@ -39,23 +39,27 @@
     }
 
     async function AutoReload() {
-        await sleep(300000); // 5 minutes
-        console.log("5 minutes elapsed - reloading page...");
+        await sleep(5 * 60 * 60 * 1000); // 5 hours
+        console.log("5 hours elapsed - reloading page...");
         window.location.replace('https://claude.ai/new');
     }
 
     // Messages
-    const INITIAL_MESSAGE = "write 100,000 words novel about time travel. you can build this iteratively. dont ask me question, just do it. (write 3000 more words now)";
-    const FOLLOWUP_MESSAGE = "just Help me start/continue to finish the 100,000 words time travel novel (write 3000 more words now)";
+    const INITIAL_MESSAGE = "write 1,000,000 words novel about time travel. you can build this iteratively. dont ask me question, just do it now.";
+    // const FOLLOWUP_MESSAGE = "just Help me start/continue to finish the 100,000 words time travel novel";
 
-    function Start() {
-        let count = 0;
-        setInterval(() => {
-            const answer = GetLastAnswer();
-            const message = (count < 5) ? (INITIAL_MESSAGE + answer) : (FOLLOWUP_MESSAGE + answer);
-            Chat(message);
-            console.log(`Execution Count: ${count}`); count++;
-        }, 10000); // 10 seconds between messages
+    async function Start() {
+        while (!document.querySelector('[data-testid="chat-input"]')) await sleep(500); // wait for the chat box to show up
+
+        Chat(INITIAL_MESSAGE);
+
+        // let count = 0;
+        // setInterval(() => {
+        //     const answer = GetLastAnswer();
+        //     const message = (count < 5) ? (INITIAL_MESSAGE + answer) : (FOLLOWUP_MESSAGE + answer);
+        //     Chat(message);
+        //     console.log(`Execution Count: ${count}`); count++;
+        // }, 10000); // 10 seconds between messages
     }
 
     AutoReload();
