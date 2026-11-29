@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Gemini Usage
 // @namespace    Browser Scripts
-// @version      2.5
+// @version      2.6
 // @description  Gemini Usage
 // @author       You
 // @match        https://gemini.google.com/*
@@ -30,7 +30,7 @@
         .cdk-global-overlay-wrapper:has(sign-in-nudge-dialog, login-action-dialog) { display: none !important; }
         .cdk-overlay-backdrop:has(+ .cdk-global-overlay-wrapper :is(sign-in-nudge-dialog, login-action-dialog)) { display: none !important; }
     `;
-    document.head.appendChild(style);
+    // document.head.appendChild(style);  // Currently not needed because solved by the code below this.
 
     // Click "Not now" on the login popup and "Reject all" on the cookie banner
     setInterval(() => document.querySelector('sign-in-nudge-dialog [data-test-id="cancel-button"] button, [data-test-id="reject-button"]')?.click(), 1000);
