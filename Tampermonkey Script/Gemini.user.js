@@ -13,6 +13,14 @@
 (function () {
     "use strict";
 
+    // After each answer, Gemini blocks Send for 30 seconds. Cut that wait to 1 second.
+    const setTimer = unsafeWindow.setTimeout;
+    unsafeWindow.setTimeout = function (callback, ms, ...args) {
+        const callers = String(new Error().stack).split("\n").slice(1, 4);
+        if (ms === 30000 && callers.some(line => /^\s*(at )?next\b/.test(line))) ms = 1000;
+        return setTimer.call(this, callback, ms, ...args);
+    };
+
     // Hide the "Login or sign up" popup
     const style = document.createElement('style');
     style.textContent = `
