@@ -13,9 +13,6 @@
 (function () {
     "use strict";
 
-    // Click "Reject All" on the cookie banner (2nd of: Cookie Settings, Reject All, Accept All Cookies)
-    setInterval(() => document.querySelector('[data-cookie-banner] button:nth-child(2)')?.click(), 1000);
-
     function sleep(ms) {
         return new Promise(resolve => setTimeout(resolve, ms));
     }
