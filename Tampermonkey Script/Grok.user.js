@@ -41,7 +41,7 @@
 
     async function Start() {
         // wait for the chat box to show up
-        while (!document.querySelector('div:not([style]) > [aria-label="Message Grok"]')) await sleep(500);
+        while (!document.querySelector('[aria-label="Message Grok"]')) await sleep(500);
         Chat(INITIAL_MESSAGE);
     }
 
