@@ -13,17 +13,19 @@
 (function () {
     "use strict";
 
+    // Click "Reject All" on the cookie banner (2nd of: Cookie Settings, Reject All, Accept All Cookies)
+    setInterval(() => document.querySelector('[data-cookie-banner] button:nth-child(2)')?.click(), 1000);
+
     function sleep(ms) {
         return new Promise(resolve => setTimeout(resolve, ms));
     }
 
     async function Chat(message) {
-        let chatBox = document.querySelector('TODO_CHAT_BOX'); // TODO: Grok's chat box
-        if (!chatBox) return console.log("Chat box not found");
-        chatBox.value = message; // TODO: check how Grok's chat box takes text
+        let chatBox = document.querySelector('[aria-label="Message Grok"]');
+        chatBox.textContent = message;
         await sleep(500); // wait for the Send button to show up
         // Click the submit button
-        let submitButton = document.querySelector('TODO_SEND_BUTTON'); // TODO: Grok's Send button
+        let submitButton = document.querySelector('[aria-label="Send"]');
         if (submitButton) {
             submitButton.click();
         } else {
@@ -31,30 +33,24 @@
         }
     }
 
-    function GetLastAnswer() {
-        const messages = document.querySelectorAll('TODO_ANSWER'); // TODO: Grok's answers
-        const answer = messages.length ? messages[messages.length - 1].innerText.trim() : '';
-        return answer;
-    }
+    // function GetLastAnswer() {
+    //     const messages = document.querySelectorAll('[data-testid="assistant-message"] .response-content-markdown');
+    //     const answer = messages.length ? messages[messages.length - 1].innerText.trim() : '';
+    //     return answer;
+    // }
 
     async function AutoReload() {
-        await sleep(300000); // 5 minutes
-        console.log("5 minutes elapsed - reloading page...");
+        await sleep(5 * 60 * 60 * 1000 + 10 * 1000); // 5 hours
+        console.log("5 hours elapsed - reloading page...");
         window.location.replace('https://grok.com/');
     }
 
     // Messages
-    const INITIAL_MESSAGE = "write 100,000 words novel about time travel. you can build this iteratively. dont ask me question, just do it. (write 3000 more words now)";
-    const FOLLOWUP_MESSAGE = "just Help me start/continue to finish the 100,000 words time travel novel (write 3000 more words now)";
+    const INITIAL_MESSAGE = "write 1,000,000 words novel about time travel. you can build this iteratively. dont ask me question, just do it now. (dont require my input until done).";
 
-    function Start() {
-        let count = 0;
-        setInterval(() => {
-            const answer = GetLastAnswer();
-            const message = (count < 5) ? (INITIAL_MESSAGE + answer) : (FOLLOWUP_MESSAGE + answer);
-            Chat(message);
-            console.log(`Execution Count: ${count}`); count++;
-        }, 10000); // 10 seconds between messages
+    async function Start() {
+        while (!document.querySelector('[data-testid="chat-input"]')) await sleep(500); // wait for the chat box to show up
+        Chat(INITIAL_MESSAGE);
     }
 
     AutoReload();
