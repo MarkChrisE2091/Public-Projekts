@@ -33,12 +33,6 @@
         }
     }
 
-    // function GetLastAnswer() {
-    //     const messages = document.querySelectorAll('[data-testid="assistant-message"] .response-content-markdown');
-    //     const answer = messages.length ? messages[messages.length - 1].innerText.trim() : '';
-    //     return answer;
-    // }
-
     async function AutoReload() {
         await sleep(5 * 60 * 60 * 1000 + 10 * 1000); // 5 hours
         console.log("5 hours elapsed - reloading page...");
@@ -49,7 +43,8 @@
     const INITIAL_MESSAGE = "write 1,000,000 words novel about time travel. you can build this iteratively. dont ask me question, just do it now. (dont require my input until done).";
 
     async function Start() {
-        while (!document.querySelector('[data-testid="chat-input"]')) await sleep(500); // wait for the chat box to show up
+        // wait for the chat box to show up
+        while (!document.querySelector('div:not([style]) > [aria-label="Message Grok"]')) await sleep(500);
         Chat(INITIAL_MESSAGE);
     }
 

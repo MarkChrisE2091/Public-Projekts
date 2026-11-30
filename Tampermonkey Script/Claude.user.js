@@ -42,7 +42,8 @@
     const INITIAL_MESSAGE = "write 1,000,000 words novel about time travel. you can build this iteratively. dont ask me question, just do it now. (dont require my input until done).";
 
     async function Start() {
-        while (!document.querySelector('[data-testid="chat-input"]')) await sleep(500); // wait for the chat box to show up
+        // wait for the chat box to show up
+        while (!document.querySelector('[data-testid="chat-input"]')) await sleep(500);
         Chat(INITIAL_MESSAGE);
     }
 
