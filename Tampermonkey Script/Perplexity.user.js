@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Perplexity Usage
 // @namespace    Browser Scripts
-// @version      2.9
+// @version      3.0
 // @description  Perplexity Usage
 // @author       You
 // @match        https://*.perplexity.ai/*
