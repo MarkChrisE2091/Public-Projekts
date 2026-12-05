@@ -56,28 +56,22 @@ microsoft.com##DIV[id="home.cards.card.discover.cold"]
 
 archive.org##DIV[id="donate_banner"]
 duckduckgo.com##DIV[class="tileview-top-module js-tileview-top-module"]
-facebook.com##DIV[class="__fb-light-mode x1n2onr6 xzkaem6"]
-instagram.com##DIV[class="_acus"],DIV[class="x78zum5 xdt5ytf xg6iff7 x1n2onr6"],DIV[class="x1n2onr6 xzkaem6"],DIV[class="xmnaoh6"]
-instagram.com##DIV[class="x6s0dn4 x18dzpp5 xoqspk4 xfh8nwu x78zum5 xds687c xmlhl5x xdt5ytf xl56j7k xixxii4 x17qophe xh8yej3 x1vjfegm x4wtnb4 x1c6gvpp"]
-instagram.com##DIV[class="x9f619 x1n2onr6 x1ja2u2z x78zum5 xdt5ytf x2lah0s x193iq5w x6s0dn4 x106a9eq x1xnnf8n"]
+facebook.com,instagram.com##DIV[class$="x1n2onr6 xzkaem6"]
+instagram.com##DIV[class="_acus"]
 x.com##DIV[aria-label="Trending"]
-reddit.com##[id="modal-dialog"]
-reddit.com##DIV[style="position: fixed; inset: 0px; backdrop-filter: blur(4px);"]
-! Reddit login/signup modal
-reddit.com##div#desktop-dynamic-upsell-dialog
-reddit.com##[id="desktop-dynamic-upsell-dialog"]
-! Restore scrolling after hiding Reddit login modal (Universal)
+! Reddit login/sign-up popup and its blur
+reddit.com###modal-dialog,#desktop-dynamic-upsell-dialog,DIV[style="position: fixed; inset: 0px; backdrop-filter: blur(4px);"]
+! Restore scrolling (Universal)
 reddit.com#$#html { overflow: auto !important; }
 reddit.com#$#body { overflow: auto !important; }
-! Restore scrolling after hiding Reddit login modal (uBlock Syntax)
+! Restore scrolling (uBlock Origin)
 reddit.com##html:style(overflow: auto !important;)
 reddit.com##body:style(overflow: auto !important;)
-reddit.com##DIV[id="left-sidebar-container"]
+reddit.com###left-sidebar-container
 reddit.com##.configured-xpromo
 wikihow.com##DIV[class="sidebox sidebox-articles"]
 imdb.com##DIV[class="sc-417cfe9-3 cKgNlH"]
 imdb.com##DIV[class="sc-65270c44-0 iUydFr"]
-imdb.com##DIV[data-testid="sidebar-sticky-block"]
 imdb.com##DIV[data-test-id="right-rail-content-block"]
 imdb.com##SECTION[data-testid="RelatedInterests"]
 outlook.live.com##DIV[class="GssDD"]
@@ -205,17 +199,10 @@ audiobookbay.lu##DIV[style="margin-bottom:15px;"],DIV[style="text-align:left;mar
 
 
 yandex.com##DIV[class="AdvMastHead"],DIV[class="AdvRsyaCrossPage"]
-yandex.com##DIV[class~="a8acd603d"],DIV[class~="lf18eb8bd"],DIV[class~="g960baed8"]
-yandex.com##DIV[class~="b3d2fe4f0"],DIV[class~="u6de25a19"],DIV[class~="n7e792d92"]
-yandex.com##DIV[class$="SidebarAdv"]
-yandex.com##DIV[class$="bottomAdv"]
-yandex.com##DIV[class$="Incut"]
-yandex.com##DIV[class="JustifierRowLayout-Incut"],DIV[class="dpaF6ridF2VqHUnIjJO5PWAv4-Incut"]
+yandex.com##DIV[class$="SidebarAdv"],DIV[class$="bottomAdv"],DIV[class$="Incut"]
 yandex.com##DIV[class="incut incut_type_direct incut_position_page-fixed i-bem incut_js_inited incut_inserted_yes"]
-yandex.com##DIV[class="DirectInline DirectInline_filled"],DIV[class="suBL9SR3jfOpEcYTS suBL9SR3jfOpEcYTS_filled"],DIV[class="dqf17vy1XaVGZaXMx dqf17vy1XaVGZaXMx_filled"]
-yandex.com##DIV[class="images-viewer-content2__behavioral-direct"]
-yandex.com##DIV[class^="react-component images-viewer-content2__rim-direct-"]
-yandex.com##DIV[class="tioDFqgk tioDFqgk_type_direct tioDFqgk_position_page-fixed i-bem tioDFqgk_js_inited tioDFqgk_inserted_yes"]
+yandex.com##DIV[class="DirectInline DirectInline_filled"]
+yandex.com##DIV[class="images-viewer-content2__behavioral-direct"],DIV[class^="react-component images-viewer-content2__rim-direct-"]
 yandex.com##DIV[class^="services-feed"]
 yandex.com##IMG[alt="Street art"]
 vk.com##DIV[class^="PageBottomBanner"]
