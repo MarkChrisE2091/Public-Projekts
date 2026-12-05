@@ -44,7 +44,7 @@
         document.querySelector("#top-toolbar > colab-connectbutton")?.shadowRoot.querySelector("#connect").click();
     }
 
+    // setTimeout(RunAllToolbar, 100 * 1000)  // comment this out when use Colab seriously
     setTimeout(RunAll, 100 * 1000)  // comment this out when use Colab seriously
-    // setTimeout(RunAllToolbar, 100 * 1000)  // use this instead on notebooks only you can edit
     setInterval(ConnectButton, 60 * 1000);
 })();
