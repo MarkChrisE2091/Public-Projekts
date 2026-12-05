@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Perplexity Usage
 // @namespace    Browser Scripts
-// @version      2.8
+// @version      2.9
 // @description  Perplexity Usage
 // @author       You
 // @match        https://*.perplexity.ai/*
@@ -66,8 +66,8 @@
     }
 
     // Messages
-    const INITIAL_MESSAGE = "write novel about time travel.";
-    const FOLLOWUP_MESSAGE = "just Help me continue to finish the novel";
+    const INITIAL_MESSAGE = "How does 5G compare to 4G?";
+    const FOLLOWUP_MESSAGE = "How does 4G compare to 3G?";
 
     function Start() {
         let count = 0;
