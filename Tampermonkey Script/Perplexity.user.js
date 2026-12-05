@@ -74,8 +74,9 @@
         setInterval(() => {
             // const answer = GetLastAnswer();
             const message = (count < 5) ? (INITIAL_MESSAGE) : (FOLLOWUP_MESSAGE);
-            // Click the first suggested prompt under the answer, or send the message if there is none
-            const suggestion = document.querySelector('div:has(> span > svg > use[*|href="#pplx-icon-corner-down-right"]) button');
+            // Click a random suggested prompt under the answer, or send the message if there is none
+            const suggestions = document.querySelectorAll('div:has(> span > svg > use[*|href="#pplx-icon-corner-down-right"]) button');
+            const suggestion = suggestions[Math.floor(Math.random() * suggestions.length)];
             if (suggestion) { suggestion.click(); }
             else { Chat(message); }
             console.log(`Execution Count: ${count}`); count++;
