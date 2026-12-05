@@ -66,7 +66,7 @@
     }
 
     // Messages
-    const INITIAL_MESSAGE = "How does 5G compare to 4G? (Search the internet for latest info before you answer each time)";
+    const INITIAL_MESSAGE = "How does 5G compare to 4G? (Search the internet for latest info each time)";
     const FOLLOWUP_MESSAGE = "How does 4G compare to 3G?";
 
     function Start() {
