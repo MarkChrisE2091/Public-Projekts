@@ -66,15 +66,18 @@
     }
 
     // Messages
-    const INITIAL_MESSAGE = "write 100,000 words novel about time travel. you can build this iteratively. dont ask me question, just do it. (write 3000 more words now)";
-    const FOLLOWUP_MESSAGE = "just Help me start/continue to finish the 100,000 words time travel novel (write 3000 more words now)";
+    const INITIAL_MESSAGE = "write novel about time travel.";
+    const FOLLOWUP_MESSAGE = "just Help me continue to finish the novel";
 
     function Start() {
         let count = 0;
         setInterval(() => {
-            const answer = GetLastAnswer();
-            const message = (count < 5) ? (INITIAL_MESSAGE + answer) : (FOLLOWUP_MESSAGE + answer);
-            Chat(message);
+            // const answer = GetLastAnswer();
+            const message = (count < 5) ? (INITIAL_MESSAGE) : (FOLLOWUP_MESSAGE);
+            // Click the first suggested prompt under the answer, or send the message if there is none
+            const suggestion = document.querySelector('div:has(> span > svg > use[*|href="#pplx-icon-corner-down-right"]) button');
+            if (suggestion) { suggestion.click(); }
+            else { Chat(message); }
             console.log(`Execution Count: ${count}`); count++;
         }, 10000); // 10 seconds between messages
     }

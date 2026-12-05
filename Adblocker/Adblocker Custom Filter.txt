@@ -121,6 +121,8 @@ perplexity.ai##.fixed:has([data-testid="login-modal"], + * [data-testid="login-m
 perplexity.ai##body:style(pointer-events: auto !important;)
 perplexity.ai##div:has(> [style*="--education-card"])
 perplexity.ai##.justify-end > button:has(use[*|href="#pplx-icon-download"])
+perplexity.ai##[data-upsell-slot="ask.input"]
+perplexity.ai##div[role="dialog"]:has(> [data-testid="consent-dialog"])
 perplexity.ai##+js(aeld, wheel, preventDefault)
 
 smithsfoodanddrug.com##DIV[class="with-auth"]
