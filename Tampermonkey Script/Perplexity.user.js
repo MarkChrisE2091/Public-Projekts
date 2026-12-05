@@ -66,8 +66,7 @@
     }
 
     // Messages
-        const INITIAL_MESSAGE = `write 100,000 words novel about time travel. you can build this iteratively. 
-    dont ask me question, just do it. Search the internet for latest info before you answer each time. (write 3000 more words now)`;
+    const INITIAL_MESSAGE = `How does 5G compare to 4G?`;
     const FOLLOWUP_MESSAGE = `How does 4G compare to 3G?`;
 
     function Start() {
