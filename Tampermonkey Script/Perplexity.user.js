@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Perplexity Usage
 // @namespace    Browser Scripts
-// @version      3.0
+// @version      3.1
 // @description  Perplexity Usage
 // @author       You
 // @match        https://*.perplexity.ai/*
@@ -66,7 +66,7 @@
     }
 
     // Messages
-    const INITIAL_MESSAGE = "How does 5G compare to 4G?";
+    const INITIAL_MESSAGE = "How does 5G compare to 4G? (Search the internet for latest info before you answer each time)";
     const FOLLOWUP_MESSAGE = "How does 4G compare to 3G?";
 
     function Start() {
