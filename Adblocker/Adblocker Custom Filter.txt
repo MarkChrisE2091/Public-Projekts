@@ -122,12 +122,12 @@ claude.ai##DIV[class="hidden lg:flex justify-center items-center w-full"]
 claude.ai##DIV[class="absolute inset-x-0 top-0 flex flex-col"]
 claude.ai##DIV[class="flex w-max max-w-full justify-center"]
 gptzero.me##DIV[id^="headlessui-dialog"]
-perplexity.ai##DIV[class^="bottom-md"],DIV[class^="shadow-md"],DIV[class^="items-stretch md:items-center"],DIV[class*="fixed"][class*="inset-0"][class*="bg-backdrop"]
-perplexity.ai##IFRAME[name^="__privateStripeMetrics"],IFRAME[class="L5Fo6c-PQbLGe"]
-perplexity.ai##[role="dialog"][aria-modal="true"]
-perplexity.ai##DIV[class="overflow-hidden rounded-xl border transition-opacity border-subtlest ring-subtlest divide-subtlest bg-raised"]
-perplexity.ai##DIV[class="px-sm md:px-md min-h-8 pb-xs flex flex-wrap items-center justify-between gap-sm"]
-perplexity.ai##DIV[class="relative border rounded-xl border-subtlest ring-subtlest divide-subtlest bg-raised"]
+perplexity.ai##IFRAME[class="L5Fo6c-PQbLGe"]
+perplexity.ai##.fixed:has([data-testid="login-modal"], + * [data-testid="login-modal"])
+perplexity.ai##body:style(pointer-events: auto !important;)
+perplexity.ai##div:has(> [style*="--education-card"])
+perplexity.ai##.justify-end > button:has(use[*|href="#pplx-icon-download"])
+perplexity.ai##+js(aeld, wheel, preventDefault)
 
 smithsfoodanddrug.com##DIV[class="with-auth"]
 targetoptical.com##PICTURE[class="d-flex background"]
