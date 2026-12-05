@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         ChatGPT Usage
 // @namespace    Browser Scripts
-// @version      2.7
+// @version      2.8
 // @description  Remove modals and annoyance, re-enable scrolling, and automate ChatGPT usage
 // @author       You
 // @match        https://*.chatgpt.com/*
@@ -102,8 +102,9 @@
     }
 
     // Messages
-    const INITIAL_MESSAGE = "write 100,000 words novel about time travel. you can build this iteratively. dont ask me question, just do it. (write 3000 more words now)";
-    const FOLLOWUP_MESSAGE = "just Help me start/continue to finish the 100,000 words time travel novel (write 3000 more words now)";
+    const INITIAL_MESSAGE = `write 100,000 words novel about time travel. you can build this iteratively. 
+    dont ask me question, just do it. Search the internet for latest info before you answer each time. (write 3000 more words now)`;
+    const FOLLOWUP_MESSAGE = `just Help me start/continue to finish the 100,000 words time travel novel (write 3000 more words now)`;
 
     function Start() {
         let count = 0;

@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Claude Usage
 // @namespace    Browser Scripts
-// @version      1.0
+// @version      1.1
 // @description  Claude Usage
 // @author       You
 // @match        https://claude.ai/*
@@ -39,7 +39,8 @@
     }
 
     // Messages
-    const INITIAL_MESSAGE = "write 1,000,000 words novel about time travel. you can build this iteratively. dont ask me question, just do it now. (dont require my input until done).";
+    const INITIAL_MESSAGE = `write 1,000,000 words novel about time travel. you can build this iteratively. 
+    dont ask me question, just do it. Search the internet for latest info before you answer each time. (dont require my input until done)`;
 
     async function Start() {
         // wait for the chat box to show up
